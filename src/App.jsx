@@ -2,7 +2,6 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
-import './App.css';
 
 // Pages
 import HomePage from './pages/HomePage';
@@ -13,14 +12,13 @@ import BrowseRecipesPage from './pages/BrowseRecipesPage';
 import RecipeDetailPage from './pages/RecipeDetailPage';
 import MyRecipesPage from './pages/MyRecipesPage';
 import AIGenerateRecipePage from './pages/AIGenerateRecipePage';
-import CreateRecipePage from './pages/CreateRecipePage';
 import EditRecipePage from './pages/EditRecipePage';
 
 function App() {
   return (
     <AuthProvider>
       <Router>
-        <div className="app-container">
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors">
           <Navbar />
           <main>
             <Routes>
@@ -45,11 +43,6 @@ function App() {
               <Route path="/ai/generate" element={
                 <ProtectedRoute>
                   <AIGenerateRecipePage />
-                </ProtectedRoute>
-              } />
-              <Route path="/recipes/new" element={
-                <ProtectedRoute>
-                  <CreateRecipePage />
                 </ProtectedRoute>
               } />
               <Route path="/recipes/:id/edit" element={

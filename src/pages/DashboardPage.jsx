@@ -23,43 +23,72 @@ const DashboardPage = () => {
     fetchStats();
   }, []);
 
-  return (
-    <div className="page dashboard-page">
-      <div className="page-header">
-        <h1 className="page-title">Dashboard</h1>
-        <span className={`badge ${user?.user_type === 'CHEF' ? 'badge-chef' : 'badge-user'}`} style={{fontSize: '1rem'}}>
-          {user?.user_type === 'CHEF' ? 'Chef Account' : 'User Account'}
-        </span>
-      </div>
-      
-      <div className="dashboard-stats">
-        <div className="stat-card">
-          <div className="stat-value">{loading ? '-' : recipeCount}</div>
-          <div className="stat-label">My Recipes</div>
+  const StatCard = ({ value, label, icon, color }) => (
+    <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.1)] dark:shadow-none border border-gray-100 dark:border-gray-700">
+      <div className="flex items-center justify-between">
+        <div>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">{label}</p>
+          <p className="text-3xl font-bold text-gray-900 dark:text-white">{loading ? '-' : value}</p>
         </div>
-        <div className="stat-card">
-          <div className="stat-value">0</div>
-          <div className="stat-label">Favorites</div>
+        <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${color}`}>
+          <span className="text-2xl">{icon}</span>
         </div>
-        {user?.user_type === 'CHEF' && (
-          <div className="stat-card">
-            <div className="stat-value">0</div>
-            <div className="stat-label">Reviews</div>
-          </div>
-        )}
       </div>
+    </div>
+  );
 
-      <div className="dashboard-actions" style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem'}}>
-        <div className="action-card" style={{background: 'var(--bg-surface)', padding: '2rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-color)'}}>
-          <h3 className="mb-2">Create New</h3>
-          <p className="text-muted mb-4">Add your own recipe manually to your collection.</p>
-          <Link to="/create-recipe" className="btn btn-outline btn-block">Create Recipe</Link>
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-4">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
+              Welcome back, {user?.name?.split(' ')[0]}!
+            </h1>
+            <p className="text-gray-600 dark:text-gray-400 mt-1">Here's what's happening with your recipes</p>
+          </div>
+          <span className={`inline-flex items-center px-4 py-2 rounded-full font-medium text-sm ${
+            user?.user_type === 'CHEF' 
+              ? 'bg-primary-100 text-primary-700' 
+              : 'bg-sage-100 text-sage-700'
+          }`}>
+            {user?.user_type === 'CHEF' ? '👨‍🍳 Chef Account' : '👤 User Account'}
+          </span>
         </div>
         
-        <div className="action-card" style={{background: 'var(--bg-surface)', padding: '2rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-color)'}}>
-          <h3 className="mb-2">AI Chef</h3>
-          <p className="text-muted mb-4">Generate a unique recipe based on ingredients.</p>
-          <Link to="/ai/generate" className="btn btn-primary btn-block">Generate with AI</Link>
+        {/* Stats Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          <StatCard value={recipeCount} label="My Recipes" icon="📝" color="bg-primary-100" />
+          <StatCard value={0} label="Favorites" icon="❤️" color="bg-red-100" />
+          {user?.user_type === 'CHEF' && (
+            <StatCard value={0} label="Reviews" icon="⭐" color="bg-amber-100" />
+          )}
+        </div>
+
+        {/* Quick Actions */}
+        <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">Quick Actions</h2>
+        <div className="grid grid-cols-1 gap-6">
+          <div className="bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex items-start space-x-4">
+              <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                <span className="text-2xl">🤖</span>
+              </div>
+              <div className="flex-1">
+                <h3 className="text-lg font-semibold text-white mb-1">AI Chef</h3>
+                <p className="text-white/80 text-sm mb-4">Generate a unique recipe based on your ingredients.</p>
+                <Link 
+                  to="/ai/generate" 
+                  className="inline-flex items-center px-4 py-2 bg-white text-primary-600 font-medium rounded-xl hover:bg-gray-100 transition-colors"
+                >
+                  Generate with AI
+                  <svg className="w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
