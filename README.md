@@ -1,16 +1,100 @@
-# React + Vite
+# RecipeHub — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web app for **RecipeHub**, an AI-powered recipe platform. Browse and search recipes, generate recipes from ingredients with GPT-4o-mini, manage your own recipes, rate and favorite, with role-based access (Regular users vs Chefs). Built with React 19, Vite 7, and Tailwind CSS 4.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Layer        | Technology                |
+|-------------|---------------------------|
+| **Framework** | React 19                  |
+| **Build**   | Vite 7.2                  |
+| **Routing** | React Router 7.9          |
+| **Styling** | Tailwind CSS 4.1          |
+| **State**   | AuthContext, ThemeContext |
 
-## React Compiler
+## Project Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+recipehub-fe/
+├── src/
+│   ├── main.jsx
+│   ├── App.jsx
+│   ├── context/          # AuthContext, ThemeContext
+│   ├── components/       # Navbar, RecipeCard, RecipeForm, RecipeList, ProtectedRoute
+│   └── pages/            # Home, Login, Signup, Dashboard, Browse, RecipeDetail,
+│                         # MyRecipes, AIGenerateRecipe, CreateRecipe, EditRecipe
+├── public/
+├── index.html
+├── vite.config.js
+└── package.json
+```
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Auth** — Sign up, login, JWT in localStorage, protected routes
+- **Browse** — Public recipes (Chef-only), search and filters
+- **AI Generate** — Recipe from ingredients + diet/cuisine/time/difficulty (calls backend GPT-4o-mini)
+- **My Recipes** — CRUD, public/private (Chef), manual or AI-generated
+- **Ratings & Favorites** — 5-star ratings, bookmark recipes
+- **Theme** — Dark/light with system preference and persistence
+
+## Local Development
+
+### Prerequisites
+
+- Node.js 18+
+- RecipeHub backend running (local or deployed) with CORS allowing this origin
+
+### Setup
+
+1. Clone and install:
+
+   ```bash
+   git clone https://github.com/zainulwahaj/recipehub-fe.git && cd recipehub-fe
+   npm install
+   ```
+
+2. Point the app at your backend. Create `.env` in the project root:
+
+   ```env
+   VITE_API_BASE_URL=http://localhost:8000/api
+   ```
+
+   (Replace with your backend API base URL if different, e.g. `https://your-lambda-url.lambda-url.region.on.aws/api`.)
+
+3. Start the dev server:
+
+   ```bash
+   npm run dev
+   ```
+
+   App: [http://localhost:5173](http://localhost:5173) (or the port Vite prints).
+
+### Scripts
+
+| Command       | Description        |
+|---------------|--------------------|
+| `npm run dev` | Start Vite dev server |
+| `npm run build` | Production build   |
+| `npm run preview` | Preview production build |
+| `npm run lint` | Run ESLint         |
+
+## Environment Variables
+
+| Variable             | Description                          |
+|----------------------|--------------------------------------|
+| `VITE_API_BASE_URL`  | Backend API base URL including `/api` (default: `http://localhost:8000/api`) |
+
+## Backend
+
+The frontend expects the [RecipeHub backend](https://github.com/zainulwahaj/recipehub-be) API:
+
+- `POST /api/auth/register`, `POST /api/auth/token`
+- `GET/POST /api/recipes`, `GET/PUT/DELETE /api/recipes/:id`, favorites, rate
+- `POST /api/ai/recipes/generate`
+
+Ensure the backend allows this origin in CORS.
+
+## License
+
+MIT
